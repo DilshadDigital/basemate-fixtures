@@ -1,0 +1,11 @@
+ProductID,ProductName,Category,UnitPrice,UnitsInStock,Discontinued
+1,Highland Breakfast Tea,Coffee & Tea,4.5,120,False
+2,Single-Origin Coffee Beans,Coffee & Tea,12.75,64,False
+3,Sourdough Loaf,Bakery,3.2,40,False
+4,Seeded Rye Rolls (6),Bakery,2.9,35,False
+5,Heirloom Tomatoes (1 kg),Fresh Produce,5.4,22,False
+6,Crisp Apples (1 kg),Fresh Produce,3.1,80,False
+7,Cold-Pressed Olive Oil,Pantry,9.95,48,False
+8,Wildflower Honey,Pantry,7.25,30,False
+9,Aged Cheddar,Dairy,6.8,26,False
+10,Cultured Butter,Dairy,3.6,0,True

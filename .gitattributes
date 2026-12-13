@@ -1,0 +1,4 @@
+*.csv text eol=lf
+*.txt text eol=lf
+fixtures/** binary
+expected/** -text

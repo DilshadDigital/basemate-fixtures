@@ -1,0 +1,4 @@
+Customers.CustomerID -> Orders.CustomerID enforced cascade-update
+Customers.CustomerID -> Visits.CustomerID enforced cascade-delete
+Orders.OrderID -> OrderDetails.OrderID enforced cascade-delete
+Products.ProductID -> OrderDetails.ProductID enforced

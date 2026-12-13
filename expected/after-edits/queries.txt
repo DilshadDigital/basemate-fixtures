@@ -1,0 +1,41 @@
+== qselOrderTotals [SELECT]
+SELECT Orders.OrderID, Customers.CompanyName, Sum([Quantity]*[OrderDetails].[UnitPrice]) AS Total
+FROM (Customers INNER JOIN Orders ON Customers.CustomerID = Orders.CustomerID) INNER JOIN OrderDetails ON Orders.OrderID = OrderDetails.OrderID
+GROUP BY Orders.OrderID, Customers.CompanyName
+ORDER BY Orders.OrderID;
+== qprmProductsOver [SELECT]
+PARAMETERS Lowest price Currency;
+SELECT Products.ProductID, Products.ProductName, Products.UnitPrice
+FROM Products
+WHERE (((Products.UnitPrice)>=[Lowest price]))
+ORDER BY Products.ProductID;
+== qxtbUnitsByCountry [CROSS_TAB]
+TRANSFORM Sum(OrderDetails.Quantity) AS SumOfQuantity
+SELECT Products.Category
+FROM Products INNER JOIN ((Customers INNER JOIN Orders ON Customers.CustomerID = Orders.CustomerID) INNER JOIN OrderDetails ON Orders.OrderID = OrderDetails.OrderID) ON Products.ProductID = OrderDetails.ProductID
+GROUP BY Products.Category
+PIVOT Customers.Country;
+== quniPlaces [UNION]
+SELECT City, Country FROM Customers WHERE Country = "UK"
+UNION SELECT City, Country FROM Customers WHERE Country = "France"
+ORDER BY City;
+== qsubUnsold [SELECT]
+SELECT ProductID, ProductName
+FROM Products
+WHERE ProductID NOT IN (SELECT ProductID FROM OrderDetails)
+ORDER BY ProductID;
+== qupdRaisePrices [UPDATE]
+UPDATE Products
+SET Products.UnitPrice = [UnitPrice]+1
+WHERE (((Products.Category)='Dairy'));
+== qappNewCustomer [APPEND]
+INSERT INTO Customers (CompanyName, City, Country)
+VALUES ('Test Append Ltd', 'Duhok', 'Iraq');
+== qdelDiscontinued [DELETE]
+DELETE Products.*
+FROM Products
+WHERE (((Products.Discontinued)=True));
+== qmakUkCustomers [MAKE_TABLE]
+SELECT Customers.CustomerID, Customers.CompanyName INTO UkCustomers
+FROM Customers
+WHERE (((Customers.Country)='UK'));
